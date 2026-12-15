@@ -1,6 +1,5 @@
 from validation import validate_task, validate_task_id
 
-
 def add_task(tasks, title, description, due_date, priority):
     validate_task(title, description, due_date, priority)
 
