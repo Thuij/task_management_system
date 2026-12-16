@@ -3,9 +3,6 @@ def validate_task(title, description, due_date, priority):
     if not isinstance(title, str):
         raise ValueError("Task title must be text")
 
-    if len(title.strip()) == 0:
-        raise ValueError("Task title cannot be empty")
-
     if len(title.strip()) < 3:
         raise ValueError("Task title must be at least 3 characters long")
 
@@ -36,7 +33,6 @@ def validate_task(title, description, due_date, priority):
 
 
 def validate_task_id(task_id, tasks):
-
     try:
         task_id = int(task_id)
     except (ValueError, TypeError):
