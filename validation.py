@@ -1,15 +1,19 @@
 def validate_task(title, description, due_date, priority):
 
-    if not title or len(title.strip()) < 3:
+    # Validate task title length
+    if not isinstance(title, str) or len(title.strip()) < 3:
         raise ValueError("Task title must be at least 3 characters long")
 
-    if not description or len(description.strip()) == 0:
+    # Validate description length
+    if not isinstance(description, str) or len(description.strip()) == 0:
         raise ValueError("Task description cannot be empty")
 
-    if not due_date or len(due_date.strip()) == 0:
+    # Validate due date length
+    if not isinstance(due_date, str) or len(due_date.strip()) == 0:
         raise ValueError("Due date cannot be empty")
 
-    if not priority or len(str(priority).strip()) == 0:
+    # Validate priority
+    if not str(priority).strip():
         raise ValueError("Priority cannot be empty")
 
     try:
