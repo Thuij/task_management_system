@@ -1,19 +1,24 @@
 def validate_task(title, description, due_date, priority):
 
-    if len(title) < 3:
+    if not title or len(title.strip()) < 3:
         raise ValueError("Task title must be at least 3 characters long")
 
-    if not title.strip():
-        raise ValueError("Task title cannot be empty")
-
-    if not description.strip():
+    if not description or len(description.strip()) == 0:
         raise ValueError("Task description cannot be empty")
 
-    if not due_date.strip():
+    if not due_date or len(due_date.strip()) == 0:
         raise ValueError("Due date cannot be empty")
 
-    if not priority:
+    if not priority or len(str(priority).strip()) == 0:
         raise ValueError("Priority cannot be empty")
+
+    try:
+        priority = int(priority)
+    except (ValueError, TypeError):
+        raise ValueError("Priority must be a number")
+
+    if priority < 1 or priority > 5:
+        raise ValueError("Priority must be between 1 and 5")
 
     return True
 
