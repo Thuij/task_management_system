@@ -1,6 +1,6 @@
 # Task Management System - Moringa Lab
 
-from task_utils import (
+from task_manager.task_utils import (
     add_task,
     mark_task_complete,
     display_pending_tasks,
